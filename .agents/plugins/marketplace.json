@@ -1,0 +1,20 @@
+{
+  "name": "droydlink",
+  "interface": {
+    "displayName": "Droydlink"
+  },
+  "plugins": [
+    {
+      "name": "venolio",
+      "source": {
+        "source": "local",
+        "path": "./codex"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

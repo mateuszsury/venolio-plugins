@@ -1,0 +1,21 @@
+{
+  "name": "venolio",
+  "license": "MIT",
+  "icon": "./.claude-plugin/icon.png",
+  "privacyPolicyUrl": "https://venol.io/legal/privacy",
+  "version": "1.0.0",
+  "author": {
+    "name": "Droydlink",
+    "url": "https://venol.io"
+  },
+  "description": "Search your team's Venolio workspace, read project notes and check assigned tasks.",
+  "homepage": "https://venol.io/docs/connect/ai-apps-mcp",
+  "userConfig": {
+    "host": {
+      "type": "string",
+      "title": "Venolio server",
+      "description": "Hostname only, for example workspace.example.org. Do not include https:// or a path.",
+      "required": true
+    }
+  }
+}

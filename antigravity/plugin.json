@@ -1,0 +1,17 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "venolio",
+  "version": "1.0.0",
+  "author": {
+    "name": "Droydlink",
+    "url": "https://venol.io"
+  },
+  "description": "Search your team's Venolio workspace, read project notes and check assigned tasks.",
+  "displayName": "Venolio",
+  "logo": "assets/venolio.png",
+  "suggestedPrompts": [
+    "Find pages about our next release and link to the sources.",
+    "Which tasks assigned to me have a due date?",
+    "Summarize unresolved comments on the project brief."
+  ]
+}

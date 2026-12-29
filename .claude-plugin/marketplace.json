@@ -1,0 +1,17 @@
+{
+  "name": "droydlink",
+  "metadata": {
+    "description": "Connect Claude Code to your Venolio workspace."
+  },
+  "owner": {
+    "name": "Droydlink"
+  },
+  "plugins": [
+    {
+      "name": "venolio",
+      "source": "./claude",
+      "version": "1.0.0",
+      "description": "Search your team's Venolio workspace, read project notes and check assigned tasks."
+    }
+  ]
+}

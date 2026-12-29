@@ -1,0 +1,28 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "venolio": {
+      "type": "streamable-http",
+      "url": "https://workspace.example.org/api/mcp",
+      "extensions": {
+        "com.openai": {
+          "urlTemplates": [
+            "https://{hostname}/api/mcp"
+          ],
+          "templateHelpUrls": {
+            "serverUrlGuide": "https://venol.io/docs/connect/ai-apps-mcp"
+          },
+          "auth": {
+            "type": "oauth",
+            "client": {
+              "mode": "dcr"
+            },
+            "defaultScopes": [
+              "read"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

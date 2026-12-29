@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "venolio": {
+      "url": "https://${VENOLIO_HOST}/api/mcp",
+      "variables": [
+        {
+          "name": "VENOLIO_HOST",
+          "title": "Venolio server",
+          "description": "Hostname only, for example workspace.example.org. Do not include https:// or a path.",
+          "link": "https://venol.io/docs/connect/ai-apps-mcp"
+        }
+      ]
+    }
+  }
+}

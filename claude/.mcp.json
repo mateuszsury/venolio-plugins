@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "venolio": {
+      "type": "http",
+      "url": "https://${user_config.host}/api/mcp"
+    }
+  }
+}

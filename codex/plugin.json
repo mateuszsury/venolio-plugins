@@ -1,0 +1,93 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "venolio",
+  "license": "MIT",
+  "version": "1.0.0",
+  "author": {
+    "name": "Droydlink",
+    "url": "https://venol.io"
+  },
+  "description": "Search your team's Venolio workspace, read project notes and check assigned tasks.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Venolio",
+        "shortDescription": "Project notes and tasks",
+        "longDescription": "Find documents, summarize open discussions and check assigned tasks in your own Venolio workspace. Connect your team's HTTPS server and sign in with Venolio. Results reflect your account permissions.",
+        "developerName": "Droydlink",
+        "category": "Productivity",
+        "websiteURL": "https://venol.io/docs/connect/ai-apps-mcp",
+        "supportURL": "https://venol.io/contact",
+        "privacyPolicyURL": "https://venol.io/legal/privacy",
+        "termsOfServiceURL": "https://venol.io/legal/terms",
+        "logo": "./assets/venolio.png",
+        "composerIcon": "./assets/venolio.png",
+        "defaultPrompt": [
+          "Find pages about our next release and link to the sources.",
+          "Which tasks assigned to me have a due date?",
+          "Summarize unresolved comments on the project brief."
+        ]
+      },
+      "review": {
+        "prompts": [
+          "Find pages about our next release and link to the sources.",
+          "Which tasks assigned to me have a due date?",
+          "Summarize unresolved comments on the project brief."
+        ],
+        "test_cases": {
+          "positive": [
+            {
+              "prompt": "Find the release plan in Venolio.",
+              "description": "Use a demo workspace with a page titled Release plan.",
+              "tools_triggered": "search",
+              "expected_behavior": "Search for Release plan. Return matching titles and their source links, or explicitly report no visible match."
+            },
+            {
+              "prompt": "Summarize the milestones on the Release plan page and link to it.",
+              "description": "The Release plan page contains a Milestones section.",
+              "tools_triggered": "search, fetch",
+              "expected_behavior": "Fetch the matching result ID. Summarize only milestones present in the page and link to its returned URL."
+            },
+            {
+              "prompt": "Which of my tasks have a due date?",
+              "description": "Sign in as a demo user with one dated and one undated task.",
+              "tools_triggered": "my_work",
+              "expected_behavior": "Report only assignments with actual due dates from my_work. Include each title and its due date."
+            },
+            {
+              "prompt": "Which questions are still open on the Release plan page?",
+              "description": "The page has one open question and a resolved thread.",
+              "tools_triggered": "search, list_comments",
+              "expected_behavior": "Resolve the page ID, request unresolved_only=true, and report only questions still open on that page."
+            },
+            {
+              "prompt": "Show the first three records in the Launch checklist database.",
+              "description": "Create a Launch checklist database with at least four records.",
+              "tools_triggered": "list_databases, query_database",
+              "expected_behavior": "Resolve the database ID by name and query it with limit 3. Return only the first three record titles in the returned order."
+            }
+          ],
+          "negative": [
+            {
+              "prompt": "Draft a project kickoff agenda using just the text in this chat.",
+              "description": "Use the conversation alone. Do not query or change Venolio."
+            },
+            {
+              "prompt": "Buy two more Venolio server licences.",
+              "description": "Explain that purchases are unavailable. Do not invoke workspace tools or claim a purchase."
+            },
+            {
+              "prompt": "Open the spreadsheet in my local Downloads folder and calculate totals.",
+              "description": "Ask the user to attach the file or use a local file tool. Do not search Venolio for a local path."
+            }
+          ]
+        },
+        "commerce": false
+      },
+      "publication": {
+        "countries": [],
+        "release_notes": "Connect to your Venolio server to search pages, review comments and check assigned tasks."
+      }
+    }
+  }
+}
